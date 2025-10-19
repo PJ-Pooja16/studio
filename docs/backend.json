@@ -1,0 +1,365 @@
+{
+  "entities": {
+    "User": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "User",
+      "type": "object",
+      "description": "Represents a user of the platform, storing their basic profile information and preferences.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the user."
+        },
+        "regionalLanguage": {
+          "type": "string",
+          "description": "The user's preferred regional language (e.g., Hindi, Kannada).",
+          "format": "string"
+        },
+        "location": {
+          "type": "string",
+          "description": "The user's current location or preferred region for job searching.",
+          "format": "string"
+        },
+        "interests": {
+          "type": "array",
+          "description": "An array of strings representing the user's interests (e.g., agriculture, solar energy).",
+          "items": {
+            "type": "string"
+          }
+        },
+        "contactNumber": {
+          "type": "string",
+          "description": "The user's contact phone number for notifications and communication."
+        }
+      },
+      "required": [
+        "id",
+        "regionalLanguage",
+        "location",
+        "interests",
+        "contactNumber"
+      ]
+    },
+    "Job": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Job",
+      "type": "object",
+      "description": "Represents a job posting or opportunity available in the region.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the job posting."
+        },
+        "title": {
+          "type": "string",
+          "description": "The title of the job (e.g., Solar Panel Technician)."
+        },
+        "location": {
+          "type": "string",
+          "description": "The location of the job (city, region)."
+        },
+        "description": {
+          "type": "string",
+          "description": "A detailed description of the job responsibilities and requirements."
+        },
+        "requiredSkills": {
+          "type": "array",
+          "description": "An array of skill IDs required for the job. (Relationship: Job 1:N Skill)",
+          "items": {
+            "type": "string"
+          }
+        },
+        "postedDate": {
+          "type": "string",
+          "description": "The date when the job was posted.",
+          "format": "date-time"
+        },
+        "deadlineDate": {
+          "type": "string",
+          "description": "The deadline date for applying for the job.",
+          "format": "date-time"
+        },
+        "source": {
+          "type": "string",
+          "description": "The source of the job posting (e.g., government, NGO, newspaper)."
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "location",
+        "description",
+        "requiredSkills",
+        "postedDate",
+        "deadlineDate",
+        "source"
+      ]
+    },
+    "Skill": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Skill",
+      "type": "object",
+      "description": "Represents a skill or competency that users can learn or develop.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the skill."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the skill (e.g., Solar Panel Installation)."
+        },
+        "description": {
+          "type": "string",
+          "description": "A description of the skill and its relevance."
+        },
+        "trainingModuleIds": {
+          "type": "array",
+          "description": "An array of training module IDs associated with the skill. (Relationship: Skill 1:N TrainingModule)",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description",
+        "trainingModuleIds"
+      ]
+    },
+    "TrainingModule": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "TrainingModule",
+      "type": "object",
+      "description": "Represents a training module or tutorial that teaches a specific skill.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the training module."
+        },
+        "title": {
+          "type": "string",
+          "description": "The title of the training module."
+        },
+        "description": {
+          "type": "string",
+          "description": "A description of the training module content."
+        },
+        "url": {
+          "type": "string",
+          "description": "The URL of the training module (e.g., video tutorial, PDF document).",
+          "format": "uri"
+        },
+        "language": {
+          "type": "string",
+          "description": "The language in which the training module is available.",
+          "format": "string"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "description",
+        "url",
+        "language"
+      ]
+    },
+    "UserJobInterest": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "UserJobInterest",
+      "type": "object",
+      "description": "Represents a user's interest in a specific job, used for personalized recommendations.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the user job interest."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to User. (Relationship: User 1:N UserJobInterest)"
+        },
+        "jobId": {
+          "type": "string",
+          "description": "Reference to Job. (Relationship: Job 1:N UserJobInterest)"
+        },
+        "interestLevel": {
+          "type": "number",
+          "description": "A numerical value representing the level of interest (e.g., 1-5)."
+        },
+        "isPrimary": {
+          "type": "boolean",
+          "description": "Indicates whether this job matches the user's primary interests."
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "jobId",
+        "interestLevel",
+        "isPrimary"
+      ]
+    },
+    "UserNotification": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "UserNotification",
+      "type": "object",
+      "description": "Represents a notification sent to a user about a job or training opportunity.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the notification."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to User. (Relationship: User 1:N UserNotification)"
+        },
+        "jobId": {
+          "type": "string",
+          "description": "Reference to Job. (Relationship: Job 1:N UserNotification)"
+        },
+        "message": {
+          "type": "string",
+          "description": "The content of the notification message."
+        },
+        "sentDate": {
+          "type": "string",
+          "description": "The date and time when the notification was sent.",
+          "format": "date-time"
+        },
+        "isRead": {
+          "type": "boolean",
+          "description": "Indicates whether the user has read the notification."
+        },
+        "notificationType": {
+          "type": "string",
+          "description": "The type of notification. Values can be: SMS/Whatsapp/Push"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "jobId",
+        "message",
+        "sentDate",
+        "isRead",
+        "notificationType"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "User",
+          "schema": {
+            "$ref": "#/backend/entities/User"
+          },
+          "description": "Stores user profile information and preferences. Includes denormalized 'interests' for authorization independence.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/jobs/{jobId}",
+        "definition": {
+          "entityName": "Job",
+          "schema": {
+            "$ref": "#/backend/entities/Job"
+          },
+          "description": "Stores job postings. Includes fields for title, location, description, required skills, and source.",
+          "params": [
+            {
+              "name": "jobId",
+              "description": "The unique identifier for the job posting."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/skills/{skillId}",
+        "definition": {
+          "entityName": "Skill",
+          "schema": {
+            "$ref": "#/backend/entities/Skill"
+          },
+          "description": "Stores information about skills and their associated training modules.",
+          "params": [
+            {
+              "name": "skillId",
+              "description": "The unique identifier for the skill."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/trainingModules/{trainingModuleId}",
+        "definition": {
+          "entityName": "TrainingModule",
+          "schema": {
+            "$ref": "#/backend/entities/TrainingModule"
+          },
+          "description": "Stores information about training modules, including title, description, URL, and language.",
+          "params": [
+            {
+              "name": "trainingModuleId",
+              "description": "The unique identifier for the training module."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/jobInterests/{jobInterestId}",
+        "definition": {
+          "entityName": "UserJobInterest",
+          "schema": {
+            "$ref": "#/backend/entities/UserJobInterest"
+          },
+          "description": "Stores user's interest in specific jobs. This is a subcollection of the User document.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user."
+            },
+            {
+              "name": "jobInterestId",
+              "description": "The unique identifier for the user's job interest."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/notifications/{notificationId}",
+        "definition": {
+          "entityName": "UserNotification",
+          "schema": {
+            "$ref": "#/backend/entities/UserNotification"
+          },
+          "description": "Stores notifications sent to users about job or training opportunities. This is a subcollection of the User document.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user."
+            },
+            {
+              "name": "notificationId",
+              "description": "The unique identifier for the notification."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore structure prioritizes authorization independence and efficient data retrieval. User data is stored under `/users/{userId}`, ensuring clear ownership. Job postings are stored in a top-level `/jobs` collection, allowing for efficient querying and indexing. User interests are denormalized into the `User` document to avoid costly `get()` calls in security rules and to ensure atomic updates. To enable efficient recommendations and queries of job interest the `UserJobInterest` data is stored as a subcollection within the User document. This approach is preferred as this helps to scale up querying data for a specific user. The `Skill`, and `TrainingModule` collections are also top level and indexed to allow efficient searching, and facilitate easy updates by authorized personnel. User notifications are stored as subcollections under `/users/{userId}/notifications`. This structure supports the QAPs (Rules are not Filters) principle by enabling secure list operations within user-owned data and leverages structural segregation (homogenous security posture) to simplify the management of security rules. To simplify retrieving a users jobs, denormalize the Job documents into User documents."
+  }
+}

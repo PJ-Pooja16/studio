@@ -1,0 +1,167 @@
+/**
+ * @fileoverview Firestore Security Rules for the rural job platform.
+ *
+ * Core Philosophy:
+ * This ruleset enforces a strict user-ownership model for user-specific data
+ * and allows public read access to job postings and skills.  Writes to user-specific
+ * data are restricted to the authenticated user.
+ *
+ * Data Structure:
+ * - /users/{userId}: Stores user profile information.
+ * - /jobs/{jobId}: Stores job postings (publicly readable).
+ * - /skills/{skillId}: Stores skill information (publicly readable).
+ * - /trainingModules/{trainingModuleId}: Stores training module information (publicly readable).
+ * - /users/{userId}/jobInterests/{jobInterestId}: Stores user's interest in specific jobs (private to user).
+ * - /users/{userId}/notifications/{notificationId}: Stores notifications for the user (private to user).
+ *
+ * Key Security Decisions:
+ * - Users can only read and write their own user document and associated subcollections.
+ * - Job postings, skills, and training modules are publicly readable.
+ * - Listing of user documents is disallowed.
+ *
+ * Denormalization for Authorization:
+ * - User interests are stored directly within the User document to avoid costly `get()` calls.
+ */
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /**
+     * @description Checks if the request is made by a signed-in user.
+     */
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    /**
+     * @description Checks if the request is made by the owner of the resource.
+     */
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    /**
+     * @description Checks if the request is made by the existing owner of the resource.
+     *              This function also verifies that the document exists.
+     */
+    function isExistingOwner(userId) {
+      return isOwner(userId) && resource != null;
+    }
+
+    /**
+     * @description Rule for the /users/{userId} collection.
+     * @path /users/{userId}
+     * @allow (create) - User 'abc' can create their own user document.
+     * @allow (get) - User 'abc' can read their own user document.
+     * @allow (update) - User 'abc' can update their own user document.
+     * @allow (delete) - User 'abc' can delete their own user document.
+     * @deny (create) - User 'def' cannot create user document for 'abc'.
+     * @deny (get) - User 'def' cannot read user document of 'abc'.
+     * @deny (update) - User 'def' cannot update user document of 'abc'.
+     * @deny (delete) - User 'def' cannot delete user document of 'abc'.
+     * @principle Enforces document ownership for writes.
+     */
+    match /users/{userId} {
+      allow get: if isOwner(userId);
+      allow list: if false; // Listing users is not allowed.
+      allow create: if isOwner(userId) && request.resource.data.id == userId;
+      allow update: if isExistingOwner(userId) && request.resource.data.id == resource.data.id;
+      allow delete: if isExistingOwner(userId);
+    }
+
+    /**
+     * @description Rule for the /jobs/{jobId} collection.
+     * @path /jobs/{jobId}
+     * @allow (get) - Any user can get a job document.
+     * @allow (list) - Any user can list job documents.
+     * @deny (create) - No one can create job documents. // TODO: Add role-based authorization for job creation.
+     * @deny (update) - No one can update job documents. // TODO: Add role-based authorization for job updates.
+     * @deny (delete) - No one can delete job documents. // TODO: Add role-based authorization for job deletion.
+     * @principle Public read access with restricted writes (role-based).
+     */
+    match /jobs/{jobId} {
+      allow get, list: if true;
+      allow create: if false; // TODO: Add role-based authorization
+      allow update: if false; // TODO: Add role-based authorization
+      allow delete: if false; // TODO: Add role-based authorization
+    }
+
+    /**
+     * @description Rule for the /skills/{skillId} collection.
+     * @path /skills/{skillId}
+     * @allow (get) - Any user can get a skill document.
+     * @allow (list) - Any user can list skill documents.
+     * @deny (create) - No one can create skill documents. // TODO: Add role-based authorization for skill creation.
+     * @deny (update) - No one can update skill documents. // TODO: Add role-based authorization for skill updates.
+     * @deny (delete) - No one can delete skill documents. // TODO: Add role-based authorization for skill deletion.
+     * @principle Public read access with restricted writes (role-based).
+     */
+    match /skills/{skillId} {
+      allow get, list: if true;
+      allow create: if false; // TODO: Add role-based authorization
+      allow update: if false; // TODO: Add role-based authorization
+      allow delete: if false; // TODO: Add role-based authorization
+    }
+
+    /**
+     * @description Rule for the /trainingModules/{trainingModuleId} collection.
+     * @path /trainingModules/{trainingModuleId}
+     * @allow (get) - Any user can get a training module document.
+     * @allow (list) - Any user can list training module documents.
+     * @deny (create) - No one can create training module documents. // TODO: Add role-based authorization for training module creation.
+     * @deny (update) - No one can update training module documents. // TODO: Add role-based authorization for training module updates.
+     * @deny (delete) - No one can delete training module documents. // TODO: Add role-based authorization for training module deletion.
+     * @principle Public read access with restricted writes (role-based).
+     */
+    match /trainingModules/{trainingModuleId} {
+      allow get, list: if true;
+      allow create: if false; // TODO: Add role-based authorization
+      allow update: if false; // TODO: Add role-based authorization
+      allow delete: if false; // TODO: Add role-based authorization
+    }
+
+    /**
+     * @description Rule for the /users/{userId}/jobInterests/{jobInterestId} collection.
+     * @path /users/{userId}/jobInterests/{jobInterestId}
+     * @allow (create) - User 'abc' can create a jobInterest document under their user document.
+     * @allow (get) - User 'abc' can read a jobInterest document under their user document.
+     * @allow (list) - User 'abc' can list jobInterest documents under their user document.
+     * @allow (update) - User 'abc' can update a jobInterest document under their user document.
+     * @allow (delete) - User 'abc' can delete a jobInterest document under their user document.
+     * @deny (create) - User 'def' cannot create a jobInterest document under user 'abc' document.
+     * @deny (get) - User 'def' cannot read a jobInterest document under user 'abc' document.
+     * @deny (list) - User 'def' cannot list jobInterest documents under user 'abc' document.
+     * @deny (update) - User 'def' cannot update a jobInterest document under user 'abc' document.
+     * @deny (delete) - User 'def' cannot delete a jobInterest document under user 'abc' document.
+     * @principle Enforces document ownership for writes within a user subcollection.
+     */
+    match /users/{userId}/jobInterests/{jobInterestId} {
+      allow get, list: if isOwner(userId);
+      allow create: if isOwner(userId) && request.resource.data.userId == userId;
+      allow update: if isExistingOwner(userId) && request.resource.data.userId == userId;
+      allow delete: if isExistingOwner(userId);
+    }
+
+    /**
+     * @description Rule for the /users/{userId}/notifications/{notificationId} collection.
+     * @path /users/{userId}/notifications/{notificationId}
+     * @allow (create) - User 'abc' can create a notification document under their user document.
+     * @allow (get) - User 'abc' can read a notification document under their user document.
+     * @allow (list) - User 'abc' can list notification documents under their user document.
+     * @allow (update) - User 'abc' can update a notification document under their user document.
+     * @allow (delete) - User 'abc' can delete a notification document under their user document.
+     * @deny (create) - User 'def' cannot create a notification document under user 'abc' document.
+     * @deny (get) - User 'def' cannot read a notification document under user 'abc' document.
+     * @deny (list) - User 'def' cannot list notification documents under user 'abc' document.
+     * @deny (update) - User 'def' cannot update a notification document under user 'abc' document.
+     * @deny (delete) - User 'def' cannot delete a notification document under user 'abc' document.
+     * @principle Enforces document ownership for writes within a user subcollection.
+     */
+    match /users/{userId}/notifications/{notificationId} {
+      allow get, list: if isOwner(userId);
+      allow create: if isOwner(userId) && request.resource.data.userId == userId;
+      allow update: if isExistingOwner(userId) && request.resource.data.userId == userId;
+      allow delete: if isExistingOwner(userId);
+    }
+  }
+}
