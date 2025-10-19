@@ -1,3 +1,46 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "user-avatar-1",
+      "description": "User avatar",
+      "imageUrl": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxwZXJzb24lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjA4MjUzNjZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "person portrait"
+    },
+    {
+      "id": "course-solar",
+      "description": "Solar panel technician course",
+      "imageUrl": "https://images.unsplash.com/photo-1521618755572-156ae0cdd74d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxzb2xhciUyMHBhbmVsc3xlbnwwfHx8fDE3NjA4NDIwMzN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "solar panels"
+    },
+    {
+      "id": "course-plumbing",
+      "description": "Plumbing course",
+      "imageUrl": "https://images.unsplash.com/photo-1746721437832-bcf682d2addc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxwbHVtYmluZyUyMHBpcGVzfGVufDB8fHx8MTc2MDc1MDI4M3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "plumbing pipes"
+    },
+    {
+      "id": "course-carpentry",
+      "description": "Carpentry course",
+      "imageUrl": "https://images.unsplash.com/photo-1720594069679-943da72cc1e9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx3b29kd29ya2luZyUyMHRvb2xzfGVufDB8fHx8MTc2MDgwNzIxNnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "woodworking tools"
+    },
+    {
+      "id": "course-digital-marketing",
+      "description": "Digital marketing course",
+      "imageUrl": "https://images.unsplash.com/photo-1646446947608-5f3b5bbbcd84?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxsYXB0b3AlMjBtYXJrZXRpbmd8ZW58MHx8fHwxNzYwODY3MTgwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "laptop marketing"
+    },
+    {
+      "id": "course-agriculture",
+      "description": "Agriculture tech course",
+      "imageUrl": "https://images.unsplash.com/photo-1482941792858-55cfaf5afbe4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxmYXJtJTIwdHJhY3RvcnxlbnwwfHx8fDE3NjA4NjcxODF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "farm tractor"
+    },
+    {
+      "id": "resume-template",
+      "description": "A simple resume template",
+      "imageUrl": "https://images.unsplash.com/photo-1600267204091-5c1ab8b10c02?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxkb2N1bWVudCUyMHJlc3VtZXxlbnwwfHx8fDE3NjA4NjcxODF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "document resume"
+    }
+  ]
 }
